@@ -44,3 +44,18 @@ The opt-in Helm profile configures **54–108 application pods** across web and 
 
 - [Amazon Builders’ Library: retry-safe APIs](https://aws.amazon.com/builders-library/making-retries-safe-with-idempotent-APIs/) informed how to think about duplicate operations; this is not Amazon code or architecture.
 - [Eternal/Blinkit company overview](https://b.zmtcdn.com/investor-relations/Eternal_Ltd_Company_overview_April_2025.pdf#page=14), [Zepto public filing](https://investors.zepto.com/documents/Zepto%20Limited%20-%20UDRHP-I.pdf#page=150), and [Flipkart Minutes fulfilment overview](https://stories.flipkart.com/announcement/flipkart-minutes-crosses-1-000-micro-fulfilment-centers-in-under-two-years) supplied public quick-commerce context. The app rules and demo data are independently created.
+
+
+## AIOps observation lab
+
+Start the three tiers locally and open the **AIOps observation** panel. Try the degraded synthetic snapshot, then compare it with one where the final bucket is healthy. You can also save `web/src/demo-telemetry.json` locally, edit it, and select it in the panel. This is an unsupervised statistical baseline (median and median absolute deviation), not an LLM, alerting system, or root-cause engine. It reads only bounded aggregate metrics in the browser, makes no network calls for the analysis, and cannot act on the cluster. Never import real logs, identifiers, or credentials.
+
+Try these hands-on checks:
+
+1. Raise the last minute’s error rate while keeping latency steady. Only the error-rate signal should change.
+2. Lower that minute’s request count below 20. Error-rate and latency scoring should show insufficient data, not an all-clear.
+3. Compare the suggested checks to an actual incident runbook. Treat them as hypotheses; use independently authorized monitoring to confirm a cause.
+
+Run `npm --prefix web test` for stable, degraded, low-volume, and malformed telemetry checks.
+
+[Read the senior DevSecOps release review](docs/RELEASE-REVIEW.md).

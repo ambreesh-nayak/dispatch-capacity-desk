@@ -1,0 +1,8 @@
+[
+  {"minute":1,"requests":120,"errors":1,"p95Ms":105,"restarts":0},
+  {"minute":2,"requests":118,"errors":1,"p95Ms":112,"restarts":0},
+  {"minute":3,"requests":111,"errors":0,"p95Ms":96,"restarts":0},
+  {"minute":4,"requests":124,"errors":1,"p95Ms":99,"restarts":0},
+  {"minute":5,"requests":125,"errors":0,"p95Ms":106,"restarts":0},
+  {"minute":6,"requests":126,"errors":16,"p95Ms":420,"restarts":2}
+]

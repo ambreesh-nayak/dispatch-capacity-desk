@@ -1,6 +1,7 @@
 import React, {useEffect, useState} from "react";
 import {createRoot} from "react-dom/client";
 import "./style.css";
+import Observation from "./Observation.jsx";
 
 async function request(path, options) {
   const response = await fetch(path, options);
@@ -52,6 +53,7 @@ function App() {
     </form>}<p aria-live="polite" role="status">{status}</p></section>
     <section><h2>Latest decisions</h2>{history.length === 0 ? <p>No records yet.</p> :
       <ol>{history.map((r) => <li key={r.id}><strong>#{r.id} {r.outcome}</strong><p>{r.explanation}</p><time dateTime={r.created}>{r.created}</time></li>)}</ol>}</section>
+    <Observation />
     <footer>Reference implementation. Do not use real customer or operational data.</footer>
   </main>;
 }
